@@ -1,0 +1,86 @@
+/**
+ * Estilos globales - Importa Bootstrap y estilos personalizados
+ */
+
+// Importar Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Variables personalizadas (opcional)
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --dark-bg: #212529;
+  --light-bg: #f8f9fa;
+}
+
+// Reset básico
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Estilos personalizados para la app
+.sidebar {
+  transition: width 0.3s ease;
+}
+
+// Override Bootstrap nav-link hover
+.nav-pills .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--primary-color);
+}
+
+// Card animations
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Loading spinner custom
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+// Breadcrumb custom style
+.breadcrumb {
+  background-color: transparent;
+  padding: 0.5rem 0;
+}
+
+// Form focus states
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+// Responsive utilities
+@media (max-width: 768px) {
+  aside {
+    width: 80px !important;
+    
+    h3 {
+      font-size: 1.5rem;
+    }
+    
+    .nav-link {
+      font-size: 0.9rem;
+    }
+  }
+}
+
